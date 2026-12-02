@@ -84,9 +84,9 @@ h1,h2,h3,h4{margin:0;font-family:var(--disp);letter-spacing:-.02em;line-height:1
 .blk .ab{display:none;font:700 11px/1.15 var(--disp)}
 .blk .m{margin-top:3px;font:400 10.5px/1.35 var(--mono);opacity:.85}
 .blk .m span{display:block}
-@container (max-width:104px){ .nm{display:none!important} .ab{display:block!important} .rm{display:none} }
-@container (max-height:62px){ .m{display:none} }
-.blk.clash{background:repeating-linear-gradient(135deg,#ff8c7c 0 7px,#2a1411 7px 8px);color:#fff}
+.blk .pf{font-weight:500}
+@container (max-width:104px){ .nm{display:none!important} .ab{display:block!important} .rm,.pf{display:none} }
+@container (max-height:62px){ .m{display:none} }.blk.clash{background:repeating-linear-gradient(135deg,#ff8c7c 0 7px,#2a1411 7px 8px);color:#fff}
 .blk.clash .nm,.blk.clash .ab{background:#2a1411;padding:1px 4px;border-radius:3px;width:fit-content}
 .ghost{position:absolute;left:3px;right:3px;border-radius:9px;border:1.5px dashed oklch(82% .115 var(--h));background:oklch(82% .115 var(--h) / .14);pointer-events:none}
 .ghost.clash{border-color:var(--bad);background:var(--bad-bg)}

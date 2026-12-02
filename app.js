@@ -51,7 +51,9 @@ function groupsOf(sub) {
 function selectedList() {
   return SUBJECTS.map(s => { const g = groupsOf(s).find(g => g.id === st.sel[s.id]); return g ? { sub: s, g } : null; }).filter(Boolean);
 }
-const conflictsFor = (sub, g, sel) => sel.filter(x => x.sub.id !== sub.id && overlap(g.slots, x.g.slots)).map(x => x.sub);
+/* "Juan Sebastián Velásquez Saavedra" → "Juan Velásquez" */
+const shortProf = n => { const w = n.split(" "); return w.length >= 4 ? w[0] + " " + w[2] : w.length === 3 ? w[0] + " " + w[1] : n; };
+const conflictsFor =(sub, g, sel) => sel.filter(x => x.sub.id !== sub.id && overlap(g.slots, x.g.slots)).map(x => x.sub);
 /* rango de horas visible: cubre todos los grupos de la oferta (8–20) y se amplía si agregas algo manual */
 function range() {
   let a = 8, b = 20;
@@ -124,9 +126,9 @@ function renderWeek(byDay, sel) {
   byDay.forEach((list, di) => {
     html += `<div class="col ${di === 5 ? "sat" : ""}" data-d="${di}" style="--n:${N}">` +
       (di === 2 && !sel.length ? `<div class="empty-hint">Elige un grupo por materia</div>` : "") +
-      list.map(a => `<div class="blk ${a.clash ? "clash" : ""}" style="${cvar(a.sub)};top:calc(${pct(a.s)} + 1px);height:calc(${((a.e - a.s) / N * 100).toFixed(3)}% - 3px);left:calc(${(a.col / a.n * 100).toFixed(2)}% + 2px);width:calc(${(100 / a.n).toFixed(2)}% - 4px);${fresh ? "" : "animation:none"}" title="${a.sub.name} · ${a.room || ""}">
+      list.map(a => `<div class="blk ${a.clash ? "clash" : ""}" style="${cvar(a.sub)};top:calc(${pct(a.s)} + 1px);height:calc(${((a.e - a.s) / N * 100).toFixed(3)}% - 3px);left:calc(${(a.col / a.n * 100).toFixed(2)}% + 2px);width:calc(${(100 / a.n).toFixed(2)}% - 4px);${fresh ? "" : "animation:none"}" title="${a.sub.name}${a.g.id !== "M" ? " · " + a.g.prof : ""} · ${a.room || ""}">
         <b class="nm">${a.sub.name}</b><b class="ab">${a.sub.ab}</b>
-        <div class="m"><span>${a.s}–${a.e}</span><span class="rm">${a.g.id === "M" ? "" : "G" + a.g.id + " · "}${a.room || ""}</span></div></div>`).join("") + `</div>`;
+        <div class="m"><span>${a.s}–${a.e}</span>${a.g.id === "M" ? "" : `<span class="pf">${shortProf(a.g.prof)}</span>`}<span class="rm">${a.g.id === "M" ? "" : "G" + a.g.id + " · "}${a.room || ""}</span></div></div>`).join("") + `</div>`;
   });
   $("week").innerHTML = html;
   fresh = false;
